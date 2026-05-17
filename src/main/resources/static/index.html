@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Journal App</title>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+    <section class="auth-view" id="authView">
+        <div class="auth-photo"></div>
+        <div class="auth-panel">
+            <div class="brand">
+                <span class="brand-mark">J</span>
+                <div>
+                    <strong>Journal</strong>
+                    <small>Private daily reflection</small>
+                </div>
+            </div>
+
+            <div class="auth-copy">
+                <span class="eyebrow">Personal workspace</span>
+                <h1>Capture the day before it fades.</h1>
+                <p>Sign in to write, organize, and revisit your thoughts with mood-aware journal entries.</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="tab active" type="button" data-auth-tab="login">Login</button>
+                <button class="tab" type="button" data-auth-tab="signup">Sign up</button>
+            </div>
+
+            <form class="auth-form active" id="loginForm">
+                <label>Username<input name="username" required autocomplete="username"></label>
+                <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+                <button class="primary-btn" type="submit">Enter Journal</button>
+            </form>
+
+            <form class="auth-form" id="signupForm">
+                <label>Username<input name="username" required autocomplete="username"></label>
+                <label>Password<input name="password" type="password" required autocomplete="new-password"></label>
+                <label>Email<input name="email" type="email" placeholder="you@example.com"></label>
+                <label class="check-row"><input name="sentimentAnalysis" type="checkbox"> Send sentiment summary emails</label>
+                <button class="primary-btn" type="submit">Create Account</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="workspace hidden" id="workspace">
+        <aside class="rail">
+            <div class="brand compact">
+                <span class="brand-mark">J</span>
+                <div>
+                    <strong>Journal</strong>
+                    <small id="userLabel">Signed in</small>
+                </div>
+            </div>
+            <nav class="nav">
+                <button class="nav-item active" data-view="dashboard" type="button">
+                    <span>Home</span>
+                    <small>Today and recent entries</small>
+                </button>
+                <button class="nav-item" data-view="compose" type="button">
+                    <span>Write</span>
+                    <small>Create or edit an entry</small>
+                </button>
+                <button class="nav-item" data-view="library" type="button">
+                    <span>Library</span>
+                    <small>Browse your archive</small>
+                </button>
+                <button class="nav-item" data-view="profile" type="button">
+                    <span>Profile</span>
+                    <small>Account settings</small>
+                </button>
+                <button class="nav-item admin-link" data-view="admin" type="button">
+                    <span>Admin</span>
+                    <small>Restricted tools</small>
+                </button>
+            </nav>
+            <button class="logout-btn" id="logoutBtn" type="button">Logout</button>
+        </aside>
+
+        <section class="main-view">
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">Today</span>
+                    <h2 id="pageTitle">Dashboard</h2>
+                </div>
+                <div class="top-actions">
+                    <button class="secondary-btn" id="refreshBtn" type="button">Refresh</button>
+                    <button class="primary-btn" data-view-jump="compose" type="button">New Entry</button>
+                </div>
+            </header>
+
+            <section class="view active" id="dashboardView">
+                <div class="hero-card">
+                    <div>
+                        <span class="eyebrow">Daily Brief</span>
+                        <h1 id="welcomeTitle">Welcome back</h1>
+                        <p id="dailyBrief">Today’s weather and quote will appear here after login.</p>
+                        <button class="primary-btn" id="dailyBriefBtn" type="button">Refresh Weather & Quote</button>
+                    </div>
+                </div>
+
+                <div class="metrics">
+                    <div class="metric">
+                        <span>Total entries</span>
+                        <strong id="totalEntries">0</strong>
+                    </div>
+                    <div class="metric">
+                        <span>Latest mood</span>
+                        <strong id="latestMood">None</strong>
+                    </div>
+                    <div class="metric">
+                        <span>Session</span>
+                        <strong id="sessionStatus">Active</strong>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <article class="panel">
+                        <div class="panel-head">
+                            <h3>Recent entries</h3>
+                            <button class="text-btn" data-view-jump="library" type="button">View all</button>
+                        </div>
+                        <div id="recentEntries" class="entry-list compact-list"></div>
+                    </article>
+                    <article class="panel image-note">
+                        <span class="eyebrow">Focus</span>
+                        <h3>Your journal is organized around writing first, with account and admin tools kept out of the way.</h3>
+                    </article>
+                </div>
+            </section>
+
+            <section class="view" id="composeView">
+                <article class="panel editor-panel">
+                    <div class="panel-head">
+                        <div>
+                            <span class="eyebrow">Journal Entry</span>
+                            <h3 id="editorTitle">Write a new entry</h3>
+                        </div>
+                        <button class="secondary-btn" id="clearEditorBtn" type="button">Clear</button>
+                    </div>
+                    <form id="entryForm" class="entry-form">
+                        <input type="hidden" name="id">
+                        <label>Title<input name="title" required placeholder="What should this entry be called?"></label>
+                        <label>Mood
+                            <select name="sentiment">
+                                <option value="Happy">Happy</option>
+                                <option value="Sad">Sad</option>
+                                <option value="Angry">Angry</option>
+                                <option value="Anxious">Anxious</option>
+                            </select>
+                        </label>
+                        <label class="full">Entry<textarea name="content" required rows="12" placeholder="Start writing..."></textarea></label>
+                        <button class="primary-btn full" type="submit">Save Entry</button>
+                    </form>
+                </article>
+            </section>
+
+            <section class="view" id="libraryView">
+                <article class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <span class="eyebrow">Archive</span>
+                            <h3>Your journal library</h3>
+                        </div>
+                        <div class="search-box">
+                            <input id="entrySearch" placeholder="Search title, content, or mood">
+                        </div>
+                    </div>
+                    <div id="entryLibrary" class="entry-list"></div>
+                </article>
+            </section>
+
+            <section class="view" id="profileView">
+                <div class="content-grid">
+                    <article class="panel">
+                        <div class="panel-head">
+                            <div>
+                                <span class="eyebrow">Account</span>
+                                <h3>Profile settings</h3>
+                            </div>
+                        </div>
+                        <form id="profileForm" class="stack-form">
+                            <label>New username<input name="username" placeholder="Leave blank to keep current"></label>
+                            <label>New password<input name="password" type="password" placeholder="Leave blank to keep current"></label>
+                            <button class="primary-btn" type="submit">Update Profile</button>
+                            <p class="hint">This requires the backend `/user/update` testing exception to be removed.</p>
+                        </form>
+                    </article>
+                    <article class="panel danger-zone">
+                        <span class="eyebrow">Danger Zone</span>
+                        <h3>Delete account</h3>
+                        <p>This removes the current user through the backend delete endpoint.</p>
+                        <button class="danger-btn" id="deleteAccountBtn" type="button">Delete My Account</button>
+                    </article>
+                </div>
+            </section>
+
+            <section class="view" id="adminView">
+                <article class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <span class="eyebrow">Administration</span>
+                            <h3>User management</h3>
+                        </div>
+                        <button class="primary-btn" id="loadUsersBtn" type="button">Load Users</button>
+                    </div>
+                    <p class="hint">Admin access is restricted by the backend. A normal user should see an access error here.</p>
+                    <div id="usersTable" class="table-wrap"></div>
+                </article>
+            </section>
+        </section>
+    </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

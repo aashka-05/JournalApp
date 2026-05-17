@@ -25,8 +25,8 @@ public class SpringSecurity {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception{
         http.authorizeHttpRequests()
+                .antMatchers("/admin/**").hasRole("ADMIN")
                 .antMatchers("/journal/**","/user/**").authenticated()
-                .antMatchers("/admin").hasRole("ADMIN")
                 .anyRequest().permitAll()
                 .and();
 
